@@ -15,7 +15,7 @@ func main() {
 	// Start the HTTP server on port 8080
 	port := ":8080"
 	fmt.Printf("Server starting on port %s\n", port)
-	if err := http.ListenAndServe(port, nil); err != nil {
+	if err := http.ListenAndServe(port, http.FileServer(http.Dir("."))); err != nil {
 		log.Fatalf("Server failed to start: %v", err)
 	}
 }
